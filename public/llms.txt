@@ -1,0 +1,9 @@
+# Allocca Digital
+
+> Agenzia marketing e lead generation. Costruiamo sistemi di acquisizione clienti misurabili per aziende: performance ads, funnel e CRM integrati.
+
+## Pages
+
+- [Home](/): Servizi, metodo, risultati e settori di Allocca Digital.
+- [Privacy Policy](/privacy-policy): Informativa sulla privacy.
+- [Cookie Policy](/cookie-policy): Informativa sui cookie.

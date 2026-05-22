@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer components {
+  .legal-prose h2 {
+    @apply font-display text-2xl md:text-[28px] font-normal tracking-tight mt-12 mb-4 pb-2 border-b border-ink/10 scroll-mt-32;
+  }
+  .legal-prose p { @apply mb-4; }
+  .legal-prose ul { @apply list-disc pl-6 mb-5 space-y-1.5; }
+  .legal-prose a { @apply underline-offset-4; }
+
+  .input-field {
+    @apply w-full bg-paper-light border border-ink/15 rounded-xl px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/10 transition-colors;
+  }
+}
+
+@layer base {
+  :root {
+    /* Allocca Digital — Editorial holding palette */
+    --background: 41 30% 93%;        /* Paper #F4F1EA */
+    --foreground: 240 7% 7%;          /* Ink #0E0E10 */
+
+    --paper: 41 30% 93%;
+    --paper-light: 45 38% 96%;        /* #FAF8F2 */
+    --ink: 240 7% 7%;
+    --ink-soft: 240 3% 23%;           /* #3A3A3D */
+    --muted-ink: 240 3% 43%;          /* #6B6B6F */
+
+    --card: 45 38% 96%;
+    --card-foreground: 240 7% 7%;
+    --popover: 45 38% 96%;
+    --popover-foreground: 240 7% 7%;
+
+    --primary: 240 7% 7%;
+    --primary-foreground: 41 30% 93%;
+    --secondary: 41 25% 88%;
+    --secondary-foreground: 240 7% 7%;
+    --muted: 41 25% 88%;
+    --muted-foreground: 240 3% 43%;
+    --accent: 9 67% 51%;              /* Brick #D7472E */
+    --accent-foreground: 41 30% 93%;
+    --destructive: 9 67% 51%;
+    --destructive-foreground: 41 30% 93%;
+
+    --border: 240 7% 7% / 0.12;
+    --input: 240 7% 7% / 0.18;
+    --ring: 240 7% 7%;
+    --radius: 0.25rem;
+
+    /* Pillar accents */
+    --agency: 9 67% 51%;              /* Brick #D7472E */
+    --factory: 159 43% 21%;           /* Forest #1F4D3F */
+    --venture: 36 53% 51%;            /* Gold #C8923D */
+
+    --line: 240 7% 7% / 0.12;
+    --line-strong: 240 7% 7% / 0.32;
+  }
+
+  /* Force a single editorial theme — no dark variant */
+  .dark {
+    --background: 41 30% 93%;
+    --foreground: 240 7% 7%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    font-feature-settings: 'ss01';
+  }
+  .font-display { font-family: 'Fraunces', Georgia, serif; }
+  .font-mono-ed { font-family: 'JetBrains Mono', monospace; }
+
+  ::selection { background: hsl(var(--accent) / 0.85); color: hsl(var(--paper)); }
+}
+
+@layer components {
+  .editorial-italic {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    color: hsl(var(--accent));
+  }
+  .hairline { border-color: hsl(var(--ink) / 0.12); }
+  .marquee-track {
+    display: flex;
+    gap: 5rem;
+    white-space: nowrap;
+    animation: marquee 38s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes rise {
+    from { transform: translateY(110%); }
+    to { transform: translateY(0); }
+  }
+  .word-rise { display: inline-block; overflow: hidden; }
+  .word-rise > span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
+  @keyframes spin-slow {
+    from { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+  }
+  .spin-slow { animation: spin-slow 50s linear infinite; transform-origin: center; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
