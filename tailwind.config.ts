@@ -61,9 +61,9 @@ export default {
         venture: "hsl(var(--venture))",
       },
       fontFamily: {
-        sans: ["'Inter Tight'", "system-ui", "sans-serif"],
-        display: ["'Fraunces'", "Georgia", "serif"],
-        serif: ["'Fraunces'", "serif"],
+        sans: ["'Inter Tight Variable'", "system-ui", "sans-serif"],
+        display: ["'Fraunces Variable'", "Georgia", "serif"],
+        serif: ["'Fraunces Variable'", "serif"],
         mono: ["'JetBrains Mono'", "monospace"],
       },
       borderRadius: {

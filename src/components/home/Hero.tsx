@@ -14,9 +14,9 @@ const Hero = () => {
 
         <h1 className="font-display font-normal text-ink mb-12 max-w-[1100px]"
           style={{ fontSize: "clamp(56px, 9vw, 132px)", lineHeight: 0.96, letterSpacing: "-0.035em" }}>
-          <span className="word-rise"><span style={{ animationDelay: "0.1s" }}>Più clienti.</span></span><br />
-          <span className="word-rise"><span style={{ animationDelay: "0.22s" }}>Più <em className="editorial-italic">ricavi.</em></span></span><br />
-          <span className="word-rise"><span style={{ animationDelay: "0.34s" }}>Meno rumore.</span></span>
+          Più clienti.<br />
+          Più <em className="editorial-italic">ricavi.</em><br />
+          Meno rumore.
         </h1>
 
         <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-end border-t border-ink/12 pt-10 fade-in-up"

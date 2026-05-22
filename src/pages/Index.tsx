@@ -1,15 +1,17 @@
+import { lazy, Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import { Helmet } from "react-helmet-async";
 import Footer from "@/components/Footer";
 import Hero from "@/components/home/Hero";
-import Marquee from "@/components/home/Marquee";
-import Intro from "@/components/home/Intro";
-import Pillars from "@/components/home/Pillars";
-import Numbers from "@/components/home/Numbers";
-import Flywheel from "@/components/home/Flywheel";
-import Industries from "@/components/home/Industries";
-import Manifesto from "@/components/home/Manifesto";
-import FooterCTA from "@/components/home/FooterCTA";
+
+const Marquee = lazy(() => import("@/components/home/Marquee"));
+const Intro = lazy(() => import("@/components/home/Intro"));
+const Pillars = lazy(() => import("@/components/home/Pillars"));
+const Numbers = lazy(() => import("@/components/home/Numbers"));
+const Flywheel = lazy(() => import("@/components/home/Flywheel"));
+const Industries = lazy(() => import("@/components/home/Industries"));
+const Manifesto = lazy(() => import("@/components/home/Manifesto"));
+const FooterCTA = lazy(() => import("@/components/home/FooterCTA"));
 
 const Index = () => {
   return (
@@ -26,14 +28,16 @@ const Index = () => {
       <Navbar />
       <main>
         <Hero />
-        <Marquee />
-        <Intro />
-        <Pillars />
-        <Numbers />
-        <Flywheel />
-        <Industries />
-        <Manifesto />
-        <FooterCTA />
+        <Suspense fallback={null}>
+          <Marquee />
+          <Intro />
+          <Pillars />
+          <Numbers />
+          <Flywheel />
+          <Industries />
+          <Manifesto />
+          <FooterCTA />
+        </Suspense>
       </main>
       <Footer />
     </div>
