@@ -8,6 +8,7 @@ const Marquee = lazy(() => import("@/components/home/Marquee"));
 const Intro = lazy(() => import("@/components/home/Intro"));
 const Pillars = lazy(() => import("@/components/home/Pillars"));
 const Numbers = lazy(() => import("@/components/home/Numbers"));
+const Clients = lazy(() => import("@/components/home/Clients"));
 const Flywheel = lazy(() => import("@/components/home/Flywheel"));
 const Industries = lazy(() => import("@/components/home/Industries"));
 const Manifesto = lazy(() => import("@/components/home/Manifesto"));
@@ -33,6 +34,7 @@ const Index = () => {
           <Intro />
           <Pillars />
           <Numbers />
+          <Clients />
           <Flywheel />
           <Industries />
           <Manifesto />
