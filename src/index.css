@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @layer components {
   .legal-prose h2 {
     @apply font-display text-2xl md:text-[28px] font-normal tracking-tight mt-12 mb-4 pb-2 border-b border-ink/10 scroll-mt-32;
@@ -27,7 +25,7 @@
     --paper-light: 45 38% 96%;        /* #FAF8F2 */
     --ink: 240 7% 7%;
     --ink-soft: 240 3% 23%;           /* #3A3A3D */
-    --muted-ink: 240 3% 43%;          /* #6B6B6F */
+    --muted-ink: 240 3% 35%;          /* #575759 — darkened for WCAG AA contrast */
 
     --card: 45 38% 96%;
     --card-foreground: 240 7% 7%;

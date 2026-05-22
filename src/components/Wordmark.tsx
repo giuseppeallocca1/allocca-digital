@@ -17,6 +17,9 @@ const Wordmark = ({ size = "md", inverted = false, className = "" }: WordmarkPro
     <img
       src={logoImg}
       alt="Allocca Digital"
+      width={200}
+      height={51}
+      fetchPriority="high"
       className={`${sizes[size]} w-auto object-contain ${inverted ? "invert" : ""} ${className}`}
     />
   );

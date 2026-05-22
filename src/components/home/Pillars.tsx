@@ -33,6 +33,7 @@ const pillars = [
 const Pillars = () => {
   return (
     <section id="servizi" className="pb-32 md:pb-40 scroll-mt-24">
+      <h2 className="sr-only">I nostri servizi</h2>
       <div className="max-w-[1320px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-ink/12 border border-ink/12 rounded-sm overflow-hidden">
           {pillars.map((p) => (
