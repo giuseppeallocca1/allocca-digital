@@ -1,18 +1,21 @@
-const items = ["Lead Generation", "Performance Ads", "Funnel Strategy", "CRM & Automation"];
+const items = ["Lead Generation", "Performance Ads", "Funnel Strategy", "CRM & Automation", "Marketing Audit", "Consulenza"];
 
 const Marquee = () => {
-  const sequence = Array.from({ length: 4 }).flatMap(() => items);
+  const sequence = Array.from({ length: 3 }).flatMap(() => items);
   return (
-    <div className="border-y border-ink/10 bg-paper-light overflow-hidden py-6">
-      <div className="marquee-track font-display italic text-[18px] md:text-[20px] text-ink-soft">
-        {sequence.map((label, i) => (
-          <span key={i} className="inline-flex items-center gap-20">
-            {label}
-            <span className="text-agency not-italic font-normal">✦</span>
-          </span>
-        ))}
+    <section className="py-10">
+      <p className="text-center text-[12px] text-ink-muted mb-5 tracking-wide">Cosa facciamo, ogni giorno</p>
+      <div className="overflow-hidden">
+        <div className="marquee-track text-[15px] md:text-[16px] text-ink-soft font-medium">
+          {sequence.map((label, i) => (
+            <span key={i} className="inline-flex items-center gap-16">
+              {label}
+              <span className="text-ink-muted font-normal">✦</span>
+            </span>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

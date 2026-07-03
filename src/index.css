@@ -1,73 +1,82 @@
-@import '@fontsource-variable/inter-tight';
-@import '@fontsource-variable/fraunces';
-@import '@fontsource-variable/fraunces/wght-italic.css';
-@import '@fontsource/jetbrains-mono/latin-400.css';
-@import '@fontsource/jetbrains-mono/latin-500.css';
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer components {
   .legal-prose h2 {
-    @apply font-display text-2xl md:text-[28px] font-normal tracking-tight mt-12 mb-4 pb-2 border-b border-ink/10 scroll-mt-32;
+    @apply font-display text-2xl md:text-[28px] font-semibold tracking-tight mt-12 mb-4 pb-2 border-b border-ink/10 scroll-mt-32;
   }
   .legal-prose p { @apply mb-4; }
   .legal-prose ul { @apply list-disc pl-6 mb-5 space-y-1.5; }
   .legal-prose a { @apply underline-offset-4; }
 
   .input-field {
-    @apply w-full bg-paper-light border border-ink/15 rounded-xl px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/10 transition-colors;
+    @apply w-full bg-paper-light border border-ink/10 rounded-2xl px-5 py-3.5 text-[15px] text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-ink/40 focus:ring-2 focus:ring-ink/5 transition-colors;
+  }
+
+  /* Autofill override — browsers force a tinted bg + light text, making fields unreadable */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-text-fill-color: hsl(var(--ink));
+    caret-color: hsl(var(--ink));
+    transition: background-color 9999s ease-in-out 0s;
+    box-shadow: 0 0 0 1000px hsl(var(--paper-light)) inset;
   }
 }
 
 @layer base {
   :root {
-    /* Allocca Digital — Editorial holding palette */
-    --background: 41 30% 93%;        /* Paper #F4F1EA */
-    --foreground: 240 7% 7%;          /* Ink #0E0E10 */
+    /* Allocca — soft, airy rebrand */
+    --background: 0 0% 100%;          /* Pure white */
+    --foreground: 0 0% 7%;            /* Near-black ink */
 
-    --paper: 41 30% 93%;
-    --paper-light: 45 38% 96%;        /* #FAF8F2 */
-    --ink: 240 7% 7%;
-    --ink-soft: 240 3% 23%;           /* #3A3A3D */
-    --muted-ink: 240 3% 35%;          /* #575759 — darkened for WCAG AA contrast */
+    --paper: 0 0% 100%;
+    --paper-light: 36 33% 97%;        /* Warm off-white */
+    --ink: 0 0% 7%;
+    --ink-soft: 0 0% 24%;
+    --muted-ink: 0 0% 45%;
 
-    --card: 45 38% 96%;
-    --card-foreground: 240 7% 7%;
-    --popover: 45 38% 96%;
-    --popover-foreground: 240 7% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
 
-    --primary: 240 7% 7%;
-    --primary-foreground: 41 30% 93%;
-    --secondary: 41 25% 88%;
-    --secondary-foreground: 240 7% 7%;
-    --muted: 41 25% 88%;
-    --muted-foreground: 240 3% 43%;
-    --accent: 9 67% 51%;              /* Brick #D7472E */
-    --accent-foreground: 41 30% 93%;
-    --destructive: 9 67% 51%;
-    --destructive-foreground: 41 30% 93%;
+    --primary: 0 0% 7%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 30% 96%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 30 20% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 14 92% 62%;             /* Soft coral */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 240 7% 7% / 0.12;
-    --input: 240 7% 7% / 0.18;
-    --ring: 240 7% 7%;
-    --radius: 0.25rem;
+    --border: 0 0% 7% / 0.08;
+    --input: 0 0% 7% / 0.12;
+    --ring: 0 0% 7%;
+    --radius: 1rem;
 
-    /* Pillar accents */
-    --agency: 9 67% 51%;              /* Brick #D7472E */
-    --factory: 159 43% 21%;           /* Forest #1F4D3F */
-    --venture: 36 53% 51%;            /* Gold #C8923D */
+    /* Pastel accent stops for gradient washes */
+    --pastel-peach: 22 100% 88%;
+    --pastel-pink: 340 100% 92%;
+    --pastel-lavender: 260 80% 92%;
+    --pastel-mint: 160 60% 90%;
+    --pastel-sky: 200 90% 92%;
 
-    --line: 240 7% 7% / 0.12;
-    --line-strong: 240 7% 7% / 0.32;
+    /* Legacy pillar tokens (kept to avoid breakage) */
+    --agency: 14 92% 62%;
+    --factory: 160 40% 35%;
+    --venture: 36 70% 55%;
+
+    --line: 0 0% 7% / 0.08;
+    --line-strong: 0 0% 7% / 0.2;
   }
 
-  /* Force a single editorial theme — no dark variant */
-  .dark {
-    --background: 41 30% 93%;
-    --foreground: 240 7% 7%;
-  }
+  /* Force a single light theme — no dark variant */
+  .dark { --background: 0 0% 100%; --foreground: 0 0% 7%; }
 }
 
 @layer base {
@@ -75,24 +84,39 @@
   html { scroll-behavior: smooth; }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter Tight Variable', system-ui, sans-serif;
+    font-family: 'Inter Tight', system-ui, sans-serif;
     font-feature-settings: 'ss01';
-    font-optical-sizing: auto;
   }
-  .font-display { font-family: 'Fraunces Variable', Georgia, serif; font-optical-sizing: auto; }
+  .font-display { font-family: 'Inter Tight', system-ui, sans-serif; letter-spacing: -0.025em; }
   .font-mono-ed { font-family: 'JetBrains Mono', monospace; }
 
-  ::selection { background: hsl(var(--accent) / 0.85); color: hsl(var(--paper)); }
+  ::selection { background: hsl(var(--ink)); color: hsl(var(--paper)); }
 }
 
 @layer components {
   .editorial-italic {
-    font-family: 'Fraunces', serif;
     font-style: italic;
-    font-weight: 300;
+    font-weight: 500;
     color: hsl(var(--accent));
   }
-  .hairline { border-color: hsl(var(--ink) / 0.12); }
+  .hairline { border-color: hsl(var(--ink) / 0.08); }
+
+  /* Soft pastel aurora background for hero / feature sections */
+  .aurora-bg {
+    background: hsl(var(--paper));
+  }
+  .aurora-soft {
+    background: hsl(var(--paper));
+  }
+  .soft-card {
+    @apply bg-paper rounded-3xl border border-ink/5 shadow-[0_2px_24px_-8px_hsl(0_0%_0%/0.08)];
+  }
+  .pill-btn-dark {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-paper text-sm font-medium hover:bg-ink-soft transition-colors;
+  }
+  .pill-btn-ghost {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full bg-paper text-ink border border-ink/10 text-sm font-medium hover:border-ink/30 transition-colors;
+  }
   .marquee-track {
     display: flex;
     gap: 5rem;

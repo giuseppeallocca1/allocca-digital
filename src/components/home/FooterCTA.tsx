@@ -48,30 +48,30 @@ const FooterCTA = () => {
   };
 
   return (
-    <section id="contatti" className="py-32 md:py-40 scroll-mt-24">
-      <div className="max-w-[1320px] mx-auto px-6 md:px-12">
+    <section id="contatti" className="py-24 md:py-32 scroll-mt-24 bg-ink text-paper">
+      <div className="max-w-[1200px] mx-auto px-6">
         <div className="grid lg:grid-cols-[1.05fr_1fr] gap-16 lg:gap-24 items-start">
           <div>
-            <p className="text-[11px] font-mono-ed tracking-[0.2em] uppercase text-ink-muted mb-6">Contatti</p>
+            <p className="text-[11px] font-mono-ed tracking-[0.2em] uppercase text-paper/50 mb-6">Contatti</p>
             <h2
-              className="font-display font-normal text-ink mb-8"
+              className="font-display font-normal text-paper mb-8"
               style={{ fontSize: "clamp(44px, 5.5vw, 80px)", lineHeight: 1, letterSpacing: "-0.035em" }}
             >
-              Vuoi più <em className="editorial-italic">clienti?</em>
+              Vuoi più <em className="not-italic font-display italic text-accent">clienti?</em>
             </h2>
-            <p className="font-display font-light text-[19px] text-ink-soft max-w-[520px] leading-[1.5] mb-10">
+            <p className="font-display font-light text-[19px] text-paper/70 max-w-[520px] leading-[1.5] mb-10">
               Raccontaci la tua azienda in pochi minuti. Se siamo allineati, ti rispondiamo entro 48 ore con un piano concreto di lead generation.
             </p>
             <div className="space-y-4 text-[15px]">
               <div>
-                <p className="text-[11px] font-mono-ed tracking-[0.15em] uppercase text-ink-muted mb-1">Email</p>
-                <a href="mailto:info@alloccadigital.com" className="text-ink hover:text-agency transition-colors">
+                <p className="text-[11px] font-mono-ed tracking-[0.15em] uppercase text-paper/50 mb-1">Email</p>
+                <a href="mailto:info@alloccadigital.com" className="text-paper hover:text-accent transition-colors">
                   info@alloccadigital.com
                 </a>
               </div>
               <div>
-                <p className="text-[11px] font-mono-ed tracking-[0.15em] uppercase text-ink-muted mb-1">Risposta</p>
-                <p className="text-ink-soft">Entro 48 ore lavorative</p>
+                <p className="text-[11px] font-mono-ed tracking-[0.15em] uppercase text-paper/50 mb-1">Risposta</p>
+                <p className="text-paper/70">Entro 48 ore lavorative</p>
               </div>
             </div>
           </div>
@@ -79,7 +79,7 @@ const FooterCTA = () => {
           <form
             onSubmit={onSubmit}
             noValidate
-            className="bg-white rounded-3xl shadow-[0_2px_40px_rgba(0,0,0,0.06)] p-6 sm:p-10 space-y-5"
+            className="bg-paper text-ink rounded-3xl p-6 sm:p-8 space-y-5 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.4)]"
           >
             <Field label="Nome e cognome" error={errors.name}>
               <input
@@ -124,10 +124,7 @@ const FooterCTA = () => {
                 placeholder="Obiettivi, settore, budget orientativo…"
               />
             </Field>
-            <button
-              type="submit"
-              className="group inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-4 rounded-full bg-ink text-paper border border-ink hover:bg-agency hover:border-agency transition-all text-sm font-medium"
-            >
+            <button type="submit" className="group pill-btn-dark w-full sm:w-auto justify-center">
               {sent ? (
                 <>
                   <Check className="w-4 h-4" /> Inviato

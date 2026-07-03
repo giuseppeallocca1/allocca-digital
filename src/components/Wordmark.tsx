@@ -1,4 +1,5 @@
-import logoImg from "@/assets/allocca-digital-logo.webp";
+import logoImg from "@/assets/allocca-wordmark.png";
+import logoWhite from "@/assets/allocca-wordmark-white.png";
 
 interface WordmarkProps {
   size?: "sm" | "md" | "lg";
@@ -7,20 +8,17 @@ interface WordmarkProps {
 }
 
 const sizes = {
-  sm: "h-7",
-  md: "h-9",
-  lg: "h-16",
+  sm: "h-5",
+  md: "h-7",
+  lg: "h-12",
 };
 
 const Wordmark = ({ size = "md", inverted = false, className = "" }: WordmarkProps) => {
   return (
     <img
-      src={logoImg}
+      src={inverted ? logoWhite : logoImg}
       alt="Allocca Digital"
-      width={200}
-      height={51}
-      fetchPriority="high"
-      className={`${sizes[size]} w-auto object-contain ${inverted ? "invert" : ""} ${className}`}
+      className={`${sizes[size]} w-auto object-contain ${className}`}
     />
   );
 };

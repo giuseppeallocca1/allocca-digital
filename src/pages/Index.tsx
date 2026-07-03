@@ -31,13 +31,13 @@ const Index = () => {
         <Hero />
         <Suspense fallback={null}>
           <Marquee />
-          <Intro />
           <Pillars />
+          <Intro />
+          <Flywheel />
           <Numbers />
           <Clients />
-          <Flywheel />
-          <Industries />
           <Manifesto />
+          <Industries />
           <FooterCTA />
         </Suspense>
       </main>
