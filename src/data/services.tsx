@@ -604,7 +604,6 @@ export const services: Service[] = [
       ],
     },
   },
-  ,
   {
     slug: "cro",
     eyebrow: "CRO — Conversion Rate Optimization",
